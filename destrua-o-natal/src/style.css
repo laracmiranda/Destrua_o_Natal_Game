@@ -1,0 +1,43 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #1a1423;
+  overflow: hidden;
+  /* impedir zoom/scroll do navegador ao dar 2 cliques na tela no mobile */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#game {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh; 
+}
+
+canvas {
+  image-rendering: pixelated; 
+}
+
+/* Aviso de "gire o celular" */
+#rotate {
+  position: fixed;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #1a1423;
+  color: #f4e3c1;
+  font: 16px monospace;
+  text-align: center;
+  z-index: 10;
+}
+
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate {
+    display: flex;
+  }
+}
