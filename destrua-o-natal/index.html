@@ -2,11 +2,20 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- viewport-fit=cover usa a tela inteira em iPhones com notch -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1423" />
+    <!-- Permite "Adicionar à Tela de Início" no iPhone abrir sem barra do Safari -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <title>Destrua o Natal!</title>
   </head>
   <body>
     <div id="game"></div>
+    <div id="rotate">
+      <div style="font-size: 40px">⟳</div>
+      <div>Gire o celular<br />Rotate your phone</div>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

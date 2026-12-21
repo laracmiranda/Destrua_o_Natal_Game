@@ -1,17 +1,23 @@
 import Phaser from 'phaser';
-
-class TestScene extends Phaser.Scene {
-  create() {
-    this.add.text(320, 100, 'Phaser funcionando!', { fontSize: '24px' }).setOrigin(0.5);
-
-    const ball = this.add.circle(320, 200, 30, 0xc8323c).setInteractive();
-    ball.on('pointerdown', () => ball.setFillStyle(0xffd25a));
-  }
-}
+import './style.css';
+import { GAME_WIDTH, GAME_HEIGHT } from './constants.js';
+import { BootScene } from './scenes/BootScene.js';
+import { PreloadScene } from './scenes/PreloadScene.js';
+import { MenuScene } from './scenes/MenuScene.js';
+import { SelectScene } from './scenes/SelectScene.js';
+import { GameScene } from './scenes/GameScene.js';
 
 new Phaser.Game({
-  parent: 'game',
-  width: 640,
-  height: 360,
-  scene: TestScene,
+  type: Phaser.AUTO, 
+  parent: 'game', 
+  width: GAME_WIDTH,
+  height: GAME_HEIGHT,
+  pixelArt: true, // amplia sem borrar os pixels
+  backgroundColor: '#1a1423',
+  scale: {
+    mode: Phaser.Scale.FIT, // cabe em qualquer tela, sem distorcer
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+  },
+
+  scene: [BootScene, PreloadScene, MenuScene, SelectScene, GameScene],
 });
