@@ -29,6 +29,19 @@ export const CATS = {
   gamba: { name: 'Gambá' },
 };
 
+// Regras da partida. Tempos em milissegundos (1000 = 1 segundo).
+export const RULES = {
+  matchTime: 120000, // duração da partida: 2 minutos
+  hurryTime: 20000, 
+  checks: 10, // quantas vezes a dona acorda
+  firstCheck: 6000, 
+  lastCheckEnd: 118000, 
+  warn: 1500, // duração do aviso "!"
+  lookMin: 2000, // olhada mais curta
+  lookMax: 3000, // olhada mais longa
+  rest: 2000, // descanso mínimo entre duas olhadas
+};
+
 export const GLOW_DURATION = 5000; // brilho dos objetos no começo (5 segundos)
 export const CAT_SPEED = 420; // velocidade da corrida do gato na tela inicial
 
@@ -36,6 +49,8 @@ export const CAT_SPEED = 420; // velocidade da corrida do gato na tela inicial
 // Cenário: canto superior esquerdo. Gato: ponto entre as patas.
 export const LAYOUT = {
   owner: { x: 2, y: 134 },
+  alert: { x: 122, y: 190 }, // o "!" ao lado da cabeça da Lara
+  snore: { x: 160, y: 192 }, // de onde saem os "z"
   rug: { x: 256, y: 326 },
   catHome: { x: 320, y: 346 },
 };

@@ -4,6 +4,8 @@ import { CATS } from './constants.js';
 // Ordem dos quadros do gato deitado
 const BLINK = [0, 0, 0, 1, 1, 0, 0, 2, 3, 2, 0, 4, 4];
 const LICK = [5, 6, 7, 6, 8, 6, 7, 6, 8, 9];
+const hold = (frame, times) => Array(times).fill(frame);
+const LOOK = [...hold(4, 4), ...hold(5, 8), 6, ...hold(7, 8), 6, ...hold(7, 10)];
 
 // Cria todas as animações do jogo
 export function createAnimations(scene) {
@@ -27,6 +29,7 @@ export function createAnimations(scene) {
 
   // Animações da dona da casa
   add('owner-sleep', 'owner', [0, 1, 2, 1], 700);
+  add('owner-look', 'owner', LOOK, 120);
 
   // Pisca-pisca da árvore: com enfeites (0 e 1) e sem enfeites (3 e 4).
   add('tree-lights', 'tree', [0, 1], 500);
