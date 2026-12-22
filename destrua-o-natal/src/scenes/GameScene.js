@@ -1,9 +1,11 @@
-// Tela principal
+// A cena principal: monta a sala, recebe os toques e move o gato.
 import Phaser from 'phaser';
 import { P, FONT, ART_SCALE, LAYOUT, RULES, TASKS, TASK_ORDER, CAT_SPEED, hex } from '../constants.js';
 import { addGoldGlow } from '../objects/goldGlow.js';
 import { Owner } from '../objects/Owner.js';
 import { Timer } from '../ui/Timer.js';
+import { TaskModal } from '../ui/TaskModal.js';
+import { MINIGAMES } from '../minigames/index.js';
 import { t } from '../i18n.js';
 
 export class GameScene extends Phaser.Scene {
@@ -11,15 +13,16 @@ export class GameScene extends Phaser.Scene {
     super('Game');
   }
 
-  // Zera a partida
+  // init roda toda vez que a cena começa: aqui zeramos a partida.
   init(data) {
     this.catId = data.cat ?? 'eros';
     this.catKey = `cat-${this.catId}`;
     this.done = new Set(); // tarefas concluídas
     this.activeTask = null; // qual tarefa o gato foi fazer
     this.catState = 'home'; // home, going, working ou returning
-    this.elapsed = 0; // tempo de partida
-    this.over = false; 
+    this.elapsed = 0; // tempo de partida, em milissegundos
+    this.over = false; // a partida acabou?
+    this.modal = null; // janelinha aberta (null = nenhuma)
   }
 
   create() {
@@ -30,18 +33,20 @@ export class GameScene extends Phaser.Scene {
     this.timer = new Timer(this);
   }
 
+  // Roda umas 60 vezes por segundo. delta = tempo desde o último quadro.
   update(time, delta) {
     if (this.over) return;
     this.elapsed += delta;
     this.timer.show(RULES.matchTime - this.elapsed);
     this.owner.tick(this.elapsed);
 
+    // As duas formas de perder.
     if (this.owner.isLooking && this.catState !== 'home') this.lose('caught');
     else if (this.elapsed >= RULES.matchTime) this.lose('time');
   }
 
-  // -- Cenário --
-  // O que é criado depois aparece na frente do que veio antes
+  // ---------------------------------------------------------- cenário
+  // O que é criado depois aparece na frente do que veio antes.
   createRoom() {
     this.add.image(0, 0, 'room').setOrigin(0).setScale(ART_SCALE);
     this.owner = new Owner(this);
@@ -54,7 +59,7 @@ export class GameScene extends Phaser.Scene {
       addGoldGlow(this, task);
       this.props[id] = this.add.sprite(task.x, task.y, task.texture, 0).setOrigin(0).setScale(ART_SCALE);
 
-      // Área de toque invisível para o mobile
+      // Área de toque invisível, maior que o desenho.
       const { x, y, w, h } = task.zone;
       this.add
         .zone(x, y, w, h)
@@ -65,8 +70,9 @@ export class GameScene extends Phaser.Scene {
     this.props.tree.play('tree-lights');
   }
 
-  // -- Gato --
+  // ---------------------------------------------------------- gato
   createCat() {
+    // Tocar no tapete faz o gato desistir e voltar correndo.
     this.add
       .image(LAYOUT.rug.x, LAYOUT.rug.y, 'rug')
       .setOrigin(0)
@@ -80,6 +86,7 @@ export class GameScene extends Phaser.Scene {
       .play(`${this.catKey}-idle`);
   }
 
+  /** Corre até (x, y) e, quando chega, chama onArrive. */
   runTo(x, y, onArrive) {
     this.tweens.killTweensOf(this.cat); // cancela a corrida anterior
     const distance = Phaser.Math.Distance.Between(this.cat.x, this.cat.y, x, y);
@@ -93,9 +100,10 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
-  // -- Taks --
+  // ---------------------------------------------------------- tarefas
   startTask(id) {
-
+    // Ignora o toque se a partida acabou, se o gato está ocupado ou se a
+    // tarefa já foi feita.
     if (this.over || this.catState !== 'home' || this.done.has(id)) return;
     this.activeTask = id;
     this.catState = 'going';
@@ -104,19 +112,41 @@ export class GameScene extends Phaser.Scene {
     this.runTo(catSpot.x, catSpot.y, () => {
       this.catState = 'working';
       this.cat.setFlipX(catSpot.flip).play(`${this.catKey}-${catAnim}`);
-      // PROVISÓRIO
-      this.work = this.time.delayedCall(1800, () => this.finishTask());
+      this.openModal(id);
     });
   }
 
-  // Cancela a tarefa em andamento e retorna o gato para o tapete
+  openModal(id) {
+    this.modal = new TaskModal(this, {
+      title: t(`task.${id}.title`),
+      Minigame: MINIGAMES[id],
+      onFinish: () => this.finishTask(),
+      onClose: () => this.cancelTask(),
+    });
+
+    // Só a rabanada avisa mordidas: o gato da sala come junto.
+    // Os quadros 21 a 26 vão da fatia inteira até o gato satisfeito.
+    this.modal.minigame.on('bite', (bites) => {
+      const step = Math.floor(((bites - 1) / MINIGAMES.rabanada.totalTaps) * 6);
+      this.cat.stop().setFrame(21 + step);
+    });
+  }
+
+  closeModal() {
+    this.modal?.destroy();
+    this.modal = null;
+  }
+
+  /** Desiste da tarefa: o gato volta e o progresso se perde. */
   cancelTask() {
     if (this.over || (this.catState !== 'going' && this.catState !== 'working')) return;
-    this.work?.remove(); // cancela a espera, se já começou
+    if (this.modal?.minigame.completed) return; // já conseguiu, só falta fechar
+    this.closeModal();
     this.goHome();
   }
 
   finishTask() {
+    this.closeModal();
     this.done.add(this.activeTask);
     this.updateProps();
     this.updateTaskList();
@@ -135,17 +165,16 @@ export class GameScene extends Phaser.Scene {
     });
   }
 
-  // -- Final da Partida --
-
+  // ---------------------------------------------------------- fim da partida
   win() {
-    this.over = true; // para o relógio
+    this.over = true; // para o relógio: a Lara não pega mais o gato
     this.time.delayedCall(1500, () => this.showEnd('win'));
   }
 
   lose(result) {
     this.over = true;
-    // Congela o gato onde ele está
-    this.work?.remove();
+    this.closeModal();
+    // Congela o gato onde ele está.
     this.tweens.killTweensOf(this.cat);
     this.cat.stop();
     if (result === 'caught') this.cameras.main.flash(250, 200, 50, 60); // clarão vermelho
@@ -156,20 +185,20 @@ export class GameScene extends Phaser.Scene {
     this.scene.start('End', { result, cat: this.catId });
   }
 
-  // Atualiza os objetos de acordo com as tasks concluídas
+  /** Mostra o estrago: escolhe o quadro certo de cada objeto. */
   updateProps() {
     const { tree, gifts, lights, rabanada } = this.props;
     gifts.setFrame(this.done.has('gifts') ? 1 : 0);
     lights.setFrame(this.done.has('lights') ? 1 : 0);
     rabanada.setFrame(this.done.has('rabanada') ? 1 : 0);
 
-    // A árvore depende de 2 tasks
+    // A árvore depende de duas tarefas: enfeites e pisca-pisca.
     const broken = this.done.has('tree');
     if (this.done.has('lights')) tree.stop().setFrame(broken ? 5 : 2);
     else tree.play(broken ? 'tree-lights-broken' : 'tree-lights', true);
   }
 
-  // -- Lista de Tarefas --
+  // ---------------------------------------------------------- lista
   createTaskList() {
     this.add.rectangle(634, 6, 126, 78, P.outline, 0.8).setOrigin(1, 0);
     this.taskTexts = {};

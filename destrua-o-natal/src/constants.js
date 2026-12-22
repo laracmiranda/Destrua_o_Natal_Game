@@ -18,6 +18,7 @@ export const P = {
   orange: 0xe08a3c,
   gold: 0xffd25a,
   night: 0x2c3e6b,
+  green: 0x3e8a4f,
 };
 
 // 0xffd25a → '#ffd25a'
@@ -53,6 +54,15 @@ export const LAYOUT = {
   snore: { x: 160, y: 192 }, // de onde saem os "z"
   rug: { x: 256, y: 326 },
   catHome: { x: 320, y: 346 },
+};
+
+// Modal dos minigames
+export const MODAL = {
+  x: 190,
+  y: 33,
+  area: { x: 8, y: 34, w: 244, h: 128 }, // onde o minigame acontece
+  close: { x: 240, y: 19, size: 38 }, // centro e tamanho da área do X
+  finishDelay: 500, // tempo para ver o resultado antes de fechar 
 };
 
 export const TASK_ORDER = ['tree', 'gifts', 'lights', 'rabanada'];
