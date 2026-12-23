@@ -1,6 +1,7 @@
 // Minigame dos presentes
 // O jogador raspa o papel de embrulho com o dedo, até aparecer a caixa de presente. Quando todos os presentes forem rasgados, a tarefa é concluída
 import { Minigame } from './Minigame.js';
+import { playSfx } from '../audio/sfx.js';
 
 const GIFT_X = [2, 42, 82];
 const GIFT_Y = 3;
@@ -47,10 +48,12 @@ export class GiftsGame extends Minigame {
     for (let i = 0; i < 3; i++) ctx.fillRect(px - 6 + i * 5, py - 4 + (i % 2) * 2, 3, 8);
     ctx.globalCompositeOperation = 'source-over';
     paper.refresh(); // avisa o Phaser que o desenho mudou
+    playSfx(this.scene, 'scratch');
 
     if (this.scratched(ctx) >= GOAL) {
       gift.done = true;
       image.setVisible(false);
+      playSfx(this.scene, 'rip');
       if (this.gifts.every((g) => g.done)) this.finish();
     }
   }

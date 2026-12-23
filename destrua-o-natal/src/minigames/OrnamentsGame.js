@@ -1,6 +1,7 @@
 // Minigame Da Árvore
 // O jogador toca nos enfeites da árvore, que caem no chão. Quando todos caírem, a tarefa é concluída
 import { Minigame } from './Minigame.js';
+import { playSfx } from '../audio/sfx.js';
 
 // Centro de cada bola, e a cor - 0 vermelha, 1 azul, 2 dourada.
 const BALLS = [
@@ -44,6 +45,8 @@ export class OrnamentsGame extends Minigame {
     const item = this.items.find((it) => !it.hit && Math.hypot(it.x - x, it.y - y) < TOUCH_RADIUS);
     if (!item) return;
     item.hit = true;
+    playSfx(this.scene, 'knock');
+    playSfx(this.scene, 'bells');
     this.drop(item);
   }
 
@@ -56,7 +59,10 @@ export class OrnamentsGame extends Minigame {
       duration: Math.sqrt(distance / 260) * 1000 + 1,
       ease: 'Quad.easeIn', // começa devagar e acelera
       onComplete: () => {
-        if (brokenFrame !== null) image.setFrame(brokenFrame);
+        if (brokenFrame !== null) {
+          image.setFrame(brokenFrame);
+          playSfx(this.scene, 'glass');
+        }
         this.fallen++;
         if (this.fallen === this.items.length) this.finish();
       },

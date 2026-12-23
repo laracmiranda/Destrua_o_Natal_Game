@@ -2,11 +2,14 @@
 import Phaser from 'phaser';
 import { P, FONT, ART_SCALE, LAYOUT, RULES, TASKS, TASK_ORDER, CAT_SPEED, hex } from '../constants.js';
 import { addGoldGlow } from '../objects/goldGlow.js';
+import { addMoonlight, addNight } from '../objects/nightLight.js';
 import { Owner } from '../objects/Owner.js';
+import { createSoundButton } from '../ui/SoundButton.js';
 import { Timer } from '../ui/Timer.js';
 import { TaskModal } from '../ui/TaskModal.js';
 import { MINIGAMES } from '../minigames/index.js';
 import { t } from '../i18n.js';
+import { playSfx, startMusic, stopMusic } from '../audio/sfx.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -26,15 +29,20 @@ export class GameScene extends Phaser.Scene {
   }
 
   create() {
+    startMusic(this); 
     this.createRoom();
     this.createTasks();
+    this.treeGlow = addNight(this);
     this.createCat();
     this.createTaskList();
     this.timer = new Timer(this);
+    createSoundButton(this, 104, 22);
   }
 
   // Roda umas 60 vezes por segundo. delta = tempo desde o último quadro.
   update(time, delta) {
+    this.treeGlow.setFrame(this.props.tree.frame.name); // brilho = lâmpadas
+    this.shadow.setPosition(this.cat.x, this.cat.y - 2);
     if (this.over) return;
     this.elapsed += delta;
     this.timer.show(RULES.matchTime - this.elapsed);
@@ -49,6 +57,7 @@ export class GameScene extends Phaser.Scene {
   // O que é criado depois aparece na frente do que veio antes.
   createRoom() {
     this.add.image(0, 0, 'room').setOrigin(0).setScale(ART_SCALE);
+    addMoonlight(this);
     this.owner = new Owner(this);
   }
 
@@ -79,6 +88,7 @@ export class GameScene extends Phaser.Scene {
       .setScale(ART_SCALE)
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => this.cancelTask());
+    this.shadow = this.add.rectangle(0, 0, 66, 4, P.outline, 0.35);
     this.cat = this.add
       .sprite(LAYOUT.catHome.x, LAYOUT.catHome.y, this.catKey)
       .setOrigin(0.5, 1)
@@ -151,6 +161,7 @@ export class GameScene extends Phaser.Scene {
     this.updateProps();
     this.updateTaskList();
     this.cameras.main.shake(140, 0.006);
+    playSfx(this, 'done');
 
     if (this.done.size === TASK_ORDER.length) this.win();
     this.goHome();
@@ -168,11 +179,13 @@ export class GameScene extends Phaser.Scene {
   // ---------------------------------------------------------- fim da partida
   win() {
     this.over = true; // para o relógio: a Lara não pega mais o gato
+    stopMusic(this);
     this.time.delayedCall(1500, () => this.showEnd('win'));
   }
 
   lose(result) {
     this.over = true;
+    stopMusic(this);
     this.closeModal();
     // Congela o gato onde ele está.
     this.tweens.killTweensOf(this.cat);

@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 import { P, FONT, ART_SCALE, GAME_WIDTH, GAME_HEIGHT, LAYOUT, TASKS, TASK_ORDER, hex } from '../constants.js';
 import { createButton } from '../ui/Button.js';
 import { t } from '../i18n.js';
+import { playSfx } from '../audio/sfx.js';
 
 export class EndScene extends Phaser.Scene {
   constructor() {
@@ -15,6 +16,7 @@ export class EndScene extends Phaser.Scene {
   }
 
   create() {
+    playSfx(this, this.result === 'win' ? 'win' : 'lose');
     const picture = `end-${this.result}-${this.catId}`;
     if (this.textures.exists(picture)) {
       this.add.image(0, 0, picture).setOrigin(0).setDisplaySize(GAME_WIDTH, GAME_HEIGHT);

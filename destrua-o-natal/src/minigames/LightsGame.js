@@ -2,6 +2,7 @@
 // O jogador embola o pisca-pisca preenchendo o círculo com o dedo. Quando todos os círculos estiverem embolados, a tarefa é concluída
 import { Minigame } from './Minigame.js';
 import { P } from '../constants.js';
+import { playSfx } from '../audio/sfx.js';
 
 const LOOPS = [22, 61, 100]; // centro de cada círculo, na horizontal
 const CENTER_Y = 30;
@@ -69,6 +70,7 @@ export class LightsGame extends Minigame {
 
   tangle(loop) {
     loop.done = true;
+    playSfx(this.scene, 'tangle');
     const knot = Array.from({ length: 70 }, (_, i) => {
       const a = i * 0.62;
       return [

@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { P, FONT, ART_SCALE, CATS, hex } from '../constants.js';
 import { t } from '../i18n.js';
+import { playSfx } from '../audio/sfx.js';
 
 export class SelectScene extends Phaser.Scene {
   constructor() {
@@ -33,7 +34,10 @@ export class SelectScene extends Phaser.Scene {
       card.setInteractive({ useHandCursor: true });
       card.on('pointerover', () => card.setStrokeStyle(4, P.gold));
       card.on('pointerout', () => card.setStrokeStyle(4, P.cream));
-      card.on('pointerup', () => this.scene.start('Game', { cat: id }));
+      card.on('pointerup', () => {
+        playSfx(this, `meow-${id}`);
+        this.scene.start('Game', { cat: id });
+      });
     });
   }
 }

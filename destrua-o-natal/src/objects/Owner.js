@@ -2,6 +2,7 @@
 import Phaser from 'phaser';
 import { P, FONT, LAYOUT, RULES, hex } from '../constants.js';
 import { createOwnerSchedule } from '../systems/ownerSchedule.js';
+import { playSfx } from '../audio/sfx.js';
 
 export class Owner extends Phaser.GameObjects.Sprite {
   constructor(scene) {
@@ -25,6 +26,7 @@ export class Owner extends Phaser.GameObjects.Sprite {
         strokeThickness: 8,
       })
       .setOrigin(0.5)
+      .setDepth(1) 
       .setVisible(false);
 
     // O "!" pula sem parar; só aparece quando está visível.
@@ -55,6 +57,7 @@ export class Owner extends Phaser.GameObjects.Sprite {
     this.state = 'warning';
     this.stop().setFrame(3); // levantando
     this.alert.setVisible(true);
+    playSfx(this.scene, 'warn');
   }
 
   look() {

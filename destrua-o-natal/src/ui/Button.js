@@ -1,4 +1,5 @@
 import { P, FONT } from '../constants.js';
+import { playSfx } from '../audio/sfx.js';
 
 // Botão reutilizável para o Phaser
 export function createButton(scene, x, y, label, onClick, { width = 160, height = 36, color = P.red } = {}) {
@@ -19,6 +20,7 @@ export function createButton(scene, x, y, label, onClick, { width = 160, height 
   button.on('pointerdown', () => button.setScale(0.94));
   button.on('pointerup', () => {
     reset();
+    playSfx(scene, 'click');
     onClick();
   });
   return button;

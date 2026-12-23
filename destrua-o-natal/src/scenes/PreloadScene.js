@@ -1,7 +1,9 @@
 // Tela de loading
 import Phaser from 'phaser';
 import { P, FONT, ART_SCALE, hex } from '../constants.js';
-import { SPRITESHEETS, IMAGES } from '../assets.js';
+import { SPRITESHEETS, IMAGES, END_SCREENS, MEOWS } from '../assets.js';
+import { loadSoundChoice } from '../ui/SoundButton.js';
+import { loadSounds } from '../audio/sfx.js';
 import { createAnimations } from '../animations.js';
 import { t } from '../i18n.js';
 
@@ -37,11 +39,14 @@ export class PreloadScene extends Phaser.Scene {
       if (this.textures.exists(key)) continue; 
       this.load.spritesheet(key, `${key}.png`, { frameWidth: w, frameHeight: h });
     }
-    for (const key of IMAGES) this.load.image(key, `${key}.png`);
+    for (const key of [...IMAGES, ...END_SCREENS]) this.load.image(key, `${key}.png`);
+    loadSounds(this);
+    for (const key of MEOWS) this.load.audio(key, `${key}.mp3`);
   }
 
   create() {
     createAnimations(this);
+    loadSoundChoice(this);
     this.target = END_X;
     // Pequeno delay pra animação
     this.time.delayedCall(1200, () => this.scene.start('Menu'));

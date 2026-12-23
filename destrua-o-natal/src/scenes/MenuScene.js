@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { P, FONT, ART_SCALE, hex } from '../constants.js';
 import { createButton } from '../ui/Button.js';
 import { t, getLang, setLang } from '../i18n.js';
+import { createSoundButton } from '../ui/SoundButton.js';
+import { startMusic } from '../audio/sfx.js';
 
 export class MenuScene extends Phaser.Scene {
   constructor() {
@@ -10,6 +12,7 @@ export class MenuScene extends Phaser.Scene {
 
   create() {
     // Destaca o menu
+    startMusic(this);
     this.add.image(0, 0, 'room').setOrigin(0).setScale(ART_SCALE).setTint(0x777799);
     this.add.rectangle(320, 140, 540, 190, P.outline, 0.88).setStrokeStyle(4, P.gold);
 
@@ -48,6 +51,9 @@ export class MenuScene extends Phaser.Scene {
       },
       { width: 60, height: 32, color: P.night },
     );
+
+    // Botão de som
+    createSoundButton(this, 540, 26);
 
     // Sprites dos gatos 
     this.add.sprite(120, 350, 'cat-eros').setOrigin(0.5, 1).setScale(4).play('cat-eros-idle');

@@ -1,6 +1,7 @@
 // MiniGame da rabanada
 // O jogador toca na fatia para dar mordidas. Quando todas as fatias forem comidas, a tarefa é concluída
 import { Minigame } from './Minigame.js';
+import { playSfx } from '../audio/sfx.js';
 
 const SLICES = 2;
 const TAPS = 8; // toques por fatia
@@ -23,6 +24,7 @@ export class RabanadaGame extends Minigame {
   touch(x, y, first) {
     if (!first || this.taps === TAPS) return; // já acabou esta fatia
     this.taps++;
+    playSfx(this.scene, 'bite');
     this.plate.setFrame(Math.floor(this.taps / TAPS_PER_FRAME));
 
     // Pulinho a cada mordida
