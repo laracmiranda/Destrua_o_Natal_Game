@@ -10,6 +10,7 @@ import { TaskModal } from '../ui/TaskModal.js';
 import { MINIGAMES } from '../minigames/index.js';
 import { t } from '../i18n.js';
 import { playSfx, startMusic, stopMusic } from '../audio/sfx.js';
+import { closeIris } from '../ui/iris.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -194,10 +195,12 @@ export class GameScene extends Phaser.Scene {
     this.time.delayedCall(1200, () => this.showEnd(result));
   }
 
+  /** Fecha o círculo no rosto da Lara e só depois troca de cena. */
   showEnd(result) {
-    this.scene.start('End', { result, cat: this.catId });
+    const face = LAYOUT.ownerFace[this.owner.state];
+    closeIris(this, face, () => this.scene.start('End', { result, cat: this.catId }));
   }
-
+  
   /** Mostra o estrago: escolhe o quadro certo de cada objeto. */
   updateProps() {
     const { tree, gifts, lights, rabanada } = this.props;

@@ -24,7 +24,12 @@ export const SPRITESHEETS = [
 export const IMAGES = ['room', 'rug', 'modal', 'star', 'night', 'moonlight', 'candle-glow'];
 
 // Telas finais do jogo
-export const END_SCREENS = [];
+export const END_SCREENS = [
+  'end-win-eros', // vitória
+  'end-win-gamba',
+  'end-time-eros', // tempo esgotado
+  'end-time-gamba',
+];
 
 // Miados
 export const MEOWS = [];

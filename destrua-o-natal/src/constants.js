@@ -46,14 +46,30 @@ export const RULES = {
 export const GLOW_DURATION = 5000; // brilho dos objetos no começo (5 segundos)
 export const CAT_SPEED = 420; // velocidade da corrida do gato na tela inicial
 
-// Posições na tela de 640x360.
-// Cenário: canto superior esquerdo. Gato: ponto entre as patas.
+// Posições na tela de 640x360
 export const LAYOUT = {
   owner: { x: 2, y: 134 },
   alert: { x: 122, y: 190 }, // o "!" ao lado da cabeça da Lara
   snore: { x: 160, y: 192 }, // de onde saem os "z"
   rug: { x: 256, y: 326 },
   catHome: { x: 320, y: 346 },
+  // Centro do rosto da Lara para vinheta
+  ownerFace: {
+    sleeping: { x: 168, y: 228 },
+    warning: { x: 164, y: 202 },
+    looking: { x: 152, y: 184 },
+  },
+};
+
+// Círculo que fecha a tela no fim da partida
+export const IRIS = {
+  start: 560, // raio inicial: maior que a tela, ainda não aparece
+  face: 36, // raio em que só o rosto da Lara fica visível
+  pixel: 4, // tamanho dos degraus da borda
+  closeTime: 1100, // tempo para fechar até o rosto
+  holdTime: 700, // pausa no rosto
+  endTime: 300, // tempo para fechar de vez
+  blackTime: 250, // tela toda preta antes do gato aparecer
 };
 
 // Modal dos minigames
