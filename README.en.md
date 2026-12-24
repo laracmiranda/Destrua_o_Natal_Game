@@ -35,7 +35,6 @@ The main characters are real! Eros and Gambá are my cats, and they inspired the
 | Eros | Gambá |
 | :---: | :---: |
 | <img src="./docs/eros.jpeg" alt="Photo of Eros, a white and brown cat wearing a red bow tie" width="220"/> | <img src="./docs/gamba.jpeg" alt="Photo of Gambá, a brown cat with an orange stripe on her face" width="220"/> |
-| <img src="./docs/eros-pixel.png" alt="Eros in pixel art" width="128"/> | <img src="./docs/gamba-pixel.png" alt="Gambá in pixel art" width="128"/> |
 
 ---
 

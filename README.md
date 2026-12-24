@@ -36,7 +36,6 @@ Os protagonistas existem de verdade! Eros e Gambá são os meus gatinhos, e fora
 | Eros | Gambá |
 | :---: | :---: |
 | <img src="./docs/eros.jpeg" alt="Foto do Eros, gato branco e marrom de gravata vermelha" width="220"/> | <img src="./docs/gamba.jpeg" alt="Foto da Gambá, gata marrom com uma faixa laranja no rosto" width="220"/> |
-| <img src="./docs/eros-pixel.png" alt="Eros em pixel art" width="128"/> | <img src="./docs/gamba-pixel.png" alt="Gambá em pixel art" width="128"/> |
 
 ---
 
