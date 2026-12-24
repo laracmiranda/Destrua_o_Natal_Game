@@ -26,6 +26,18 @@ Jogo de Natal em pixel art, feito com carinho para a melhor época do ano! Nele,
 ### Gameplay
 <img src="./docs/minigame.png" alt="Minigame de derrubar os enfeites da árvore" width="480"/>
 
+
+---
+
+## 🐾 Inspirações
+
+Os protagonistas existem de verdade! Eros e Gambá são os meus gatinhos, e foram eles que inspiraram o jogo. 💜
+
+| Eros | Gambá |
+| :---: | :---: |
+| <img src="./docs/eros.jpeg" alt="Foto do Eros, gato branco e marrom de gravata vermelha" width="220"/> | <img src="./docs/gamba.jpeg" alt="Foto da Gambá, gata marrom com uma faixa laranja no rosto" width="220"/> |
+| <img src="./docs/eros-pixel.png" alt="Eros em pixel art" width="128"/> | <img src="./docs/gamba-pixel.png" alt="Gambá em pixel art" width="128"/> |
+
 ---
 
 ## 🎮 Como Jogar
