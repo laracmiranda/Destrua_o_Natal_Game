@@ -12,7 +12,7 @@
 
 A pixel art Christmas game (original title: *Destrua o Natal!*), made with love for the best time of the year! You play as a cat with a single goal: destroy Christmas without getting caught by your owner (me) 🐈🎄
 
-> *Link to play online not available yet*
+❤️ You can [play it here](https://destrua-o-natal.vercel.app/)
 
 ---
 

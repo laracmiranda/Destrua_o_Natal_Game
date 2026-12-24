@@ -10,9 +10,9 @@
 ![Pixel Art](https://img.shields.io/badge/Pixel%20Art-2D-c8323c.svg)
 ![Status](https://img.shields.io/badge/Status-Concluído-c8323c.svg)
 
-Jogo de Natal em pixel art, feito com carinho para a melhor época do ano! Nele, você é um gato com um só objetivo: destruir o Natal sem ser pego pela dona (eu) 🐈🎄
+Jogo de Natal em pixel art, feito com carinho para a melhor época do ano! Nele, você é um gato com um só objetivo: destruir o Natal sem ser pego pela dona (eu)! 🐈🎄
 
-> *Link para jogar online ainda não disponível*
+❤️ Você pode [jogar aqui](https://destrua-o-natal.vercel.app/)
 
 ---
 
