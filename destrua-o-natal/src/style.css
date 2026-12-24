@@ -36,6 +36,14 @@ canvas {
   z-index: 10;
 }
 
+/* Dica de tela cheia, embaixo do aviso */
+#rotate-tip {
+  max-width: 280px;
+  color: #ffd25a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 @media (orientation: portrait) and (pointer: coarse) {
   #rotate {
     display: flex;

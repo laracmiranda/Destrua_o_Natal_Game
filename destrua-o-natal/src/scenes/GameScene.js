@@ -11,6 +11,7 @@ import { MINIGAMES } from '../minigames/index.js';
 import { t } from '../i18n.js';
 import { playSfx, startMusic, stopMusic } from '../audio/sfx.js';
 import { closeIris } from '../ui/iris.js';
+import { createFullscreenButton } from '../ui/fullscreen.js';
 
 export class GameScene extends Phaser.Scene {
   constructor() {
@@ -38,6 +39,7 @@ export class GameScene extends Phaser.Scene {
     this.createTaskList();
     this.timer = new Timer(this);
     createSoundButton(this, 104, 22);
+    createFullscreenButton(this, 142, 22);
   }
 
   // Roda umas 60 vezes por segundo. delta = tempo desde o último quadro.
@@ -200,7 +202,7 @@ export class GameScene extends Phaser.Scene {
     const face = LAYOUT.ownerFace[this.owner.state];
     closeIris(this, face, () => this.scene.start('End', { result, cat: this.catId }));
   }
-  
+
   /** Mostra o estrago: escolhe o quadro certo de cada objeto. */
   updateProps() {
     const { tree, gifts, lights, rabanada } = this.props;

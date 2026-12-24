@@ -3,6 +3,7 @@ import { P, FONT, ART_SCALE, hex } from '../constants.js';
 import { createButton } from '../ui/Button.js';
 import { t, getLang, setLang } from '../i18n.js';
 import { createSoundButton } from '../ui/SoundButton.js';
+import { createFullscreenButton, enterFullscreen } from '../ui/fullscreen.js';
 import { startMusic } from '../audio/sfx.js';
 
 export class MenuScene extends Phaser.Scene {
@@ -14,11 +15,11 @@ export class MenuScene extends Phaser.Scene {
     // Destaca o menu
     startMusic(this);
     this.add.image(0, 0, 'room').setOrigin(0).setScale(ART_SCALE).setTint(0x777799);
-    this.add.rectangle(320, 140, 540, 190, P.outline, 0.88).setStrokeStyle(4, P.gold);
+    this.add.rectangle(320, 150, 540, 208, P.outline, 0.88).setStrokeStyle(4, P.gold);
 
-    // Título e sinopse
+    // Título, sinopse e como jogar
     this.add
-      .text(320, 82, t('title'), {
+      .text(320, 76, t('title'), {
         fontFamily: FONT,
         fontSize: '36px',
         fontStyle: 'bold',
@@ -29,12 +30,15 @@ export class MenuScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(320, 168, t('synopsis'), {
+      .text(320, 109, t('synopsis'), { fontFamily: FONT, fontSize: '14px', fontStyle: 'bold', color: hex(P.gold) })
+      .setOrigin(0.5);
+
+    this.add
+      .text(320, 184, t('howTo'), {
         fontFamily: FONT,
         fontSize: '14px',
         color: hex(P.cream),
-        align: 'center',
-        wordWrap: { width: 490 },
+        wordWrap: { width: 500 },
         lineSpacing: 4,
       })
       .setOrigin(0.5);
@@ -55,19 +59,16 @@ export class MenuScene extends Phaser.Scene {
     // Botão de som
     createSoundButton(this, 540, 26);
 
-    // Sprites dos gatos 
+    // Botão de tela cheia
+    createFullscreenButton(this, 502, 26);
+
+    // Sprites dos gatos
     this.add.sprite(120, 350, 'cat-eros').setOrigin(0.5, 1).setScale(4).play('cat-eros-idle');
     this.add.sprite(520, 350, 'cat-gamba').setOrigin(0.5, 1).setScale(4).setFlipX(true).play('cat-gamba-idle');
   }
 
   play() {
-    // Tela cheia na horizontal
-    if (this.sys.game.device.input.touch && this.scale.fullscreen.available && !this.scale.isFullscreen) {
-      this.scale.once('enterfullscreen', () => {
-        screen.orientation?.lock?.('landscape').catch(() => {});
-      });
-      this.scale.startFullscreen();
-    }
+    if (this.sys.game.device.input.touch) enterFullscreen(); // só no celular
     this.scene.start('Select');
   }
 }
