@@ -29,6 +29,8 @@ export const END_SCREENS = [
   'end-win-gamba',
   'end-time-eros', // tempo esgotado
   'end-time-gamba',
+  'end-caught-eros', // pego no flagra
+  'end-caught-gamba',
 ];
 
 // Miados
