@@ -1,0 +1,58 @@
+// Tela cheia
+import { P } from '../constants.js';
+import { t } from '../i18n.js';
+
+const page = document.documentElement; // a página inteira
+
+// O navegador permite tela cheia?
+export const canFullscreen = () => Boolean(page.requestFullscreen && document.fullscreenEnabled);
+
+const isFullscreen = () => Boolean(document.fullscreenElement);
+
+// Só funciona logo depois de um toque
+export async function enterFullscreen() {
+  if (!canFullscreen() || isFullscreen()) return;
+  try {
+    await page.requestFullscreen({ navigationUI: 'hide' });
+    await screen.orientation.lock('landscape'); // deita a tela
+  } catch {
+    // Se o navegador não deixar, o jogo continua normalmente
+  }
+}
+
+// Botão pro fullscreen
+export function createFullscreenButton(scene, x, y) {
+  if (!canFullscreen()) return;
+  const bg = scene.add.rectangle(x, y, 32, 32, P.outline, 0.8).setInteractive({ useHandCursor: true });
+
+  const icon = scene.add.graphics().fillStyle(P.gold);
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      icon.fillRect(x + (sx < 0 ? -9 : 2), y + (sy < 0 ? -9 : 7), 7, 2); 
+      icon.fillRect(x + (sx < 0 ? -9 : 7), y + (sy < 0 ? -9 : 2), 2, 7); 
+    }
+  }
+
+  bg.on('pointerup', () => {
+    if (isFullscreen()) document.exitFullscreen();
+    else enterFullscreen();
+  });
+}
+
+export function setupRotateScreen() {
+  const screenEl = document.getElementById('rotate');
+  const tip = document.getElementById('rotate-tip');
+  const isIPhone = /iPhone/.test(navigator.userAgent);
+  const installed = navigator.standalone === true; // aberto pela Tela de Início
+
+  for (const type of ['mousedown', 'mouseup', 'touchstart', 'touchend']) {
+    screenEl.addEventListener(type, (event) => event.stopPropagation(), { passive: true });
+  }
+
+  if (canFullscreen()) {
+    tip.textContent = t('rotate.tap');
+    screenEl.addEventListener('click', enterFullscreen);
+  } else if (isIPhone && !installed) {
+    tip.textContent = t('rotate.iphone');
+  }
+}
