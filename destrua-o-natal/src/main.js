@@ -8,7 +8,9 @@ import { SelectScene } from './scenes/SelectScene.js';
 import { GameScene } from './scenes/GameScene.js';
 import { EndScene } from './scenes/EndScene.js';
 import { setupRotateScreen } from './ui/fullscreen.js';
+import { setupScreenSize } from './ui/screenSize.js';
 
+setupScreenSize();
 setupRotateScreen();
 
 const game = new Phaser.Game({

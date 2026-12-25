@@ -3,7 +3,7 @@ import { P, FONT, ART_SCALE, hex } from '../constants.js';
 import { createButton } from '../ui/Button.js';
 import { t, getLang, setLang } from '../i18n.js';
 import { createSoundButton } from '../ui/SoundButton.js';
-import { createFullscreenButton, enterFullscreen } from '../ui/fullscreen.js';
+import { createFullscreenButton } from '../ui/fullscreen.js';
 import { startMusic } from '../audio/sfx.js';
 
 export class MenuScene extends Phaser.Scene {
@@ -43,7 +43,7 @@ export class MenuScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
-    createButton(this, 320, 290, t('play'), () => this.play(), { width: 180, height: 48 });
+    createButton(this, 320, 290, t('play'), () => this.scene.start('Select'), { width: 180, height: 48 });
 
     // Botão de idioma
     const other = getLang() === 'pt' ? 'en' : 'pt';
@@ -65,10 +65,5 @@ export class MenuScene extends Phaser.Scene {
     // Sprites dos gatos
     this.add.sprite(120, 350, 'cat-eros').setOrigin(0.5, 1).setScale(4).play('cat-eros-idle');
     this.add.sprite(520, 350, 'cat-gamba').setOrigin(0.5, 1).setScale(4).setFlipX(true).play('cat-gamba-idle');
-  }
-
-  play() {
-    if (this.sys.game.device.input.touch) enterFullscreen(); // só no celular
-    this.scene.start('Select');
   }
 }
