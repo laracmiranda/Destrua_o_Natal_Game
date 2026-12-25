@@ -32,11 +32,11 @@ export const CATS = {
 
 // Regras da partida. Tempos em milissegundos (1000 = 1 segundo).
 export const RULES = {
-  matchTime: 120000, // duração da partida: 2 minutos
+  matchTime: 60000, // duração da partida: 1 minuto
   hurryTime: 20000, 
-  checks: 10, // quantas vezes a dona acorda
+  checks: 4, // quantas vezes a dona acorda
   firstCheck: 6000, 
-  lastCheckEnd: 118000, 
+  lastCheckEnd: 58000, 
   warn: 1500, // duração do aviso "!"
   lookMin: 2000, // olhada mais curta
   lookMax: 3000, // olhada mais longa
